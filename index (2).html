@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Мои курсы английского</title>
+  <style>
+    /* Основные стили сайта */
+    body {
+      font-family: Arial, sans-serif;
+      background: #fff8dc; /* светло-жёлтый фон */
+      color: #333;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #dc143c; /* малиновый */
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin: 20px;
+    }
+    .card {
+      background: #fffacd; /* мягкий жёлтый */
+      border: 2px solid #dc143c;
+      border-radius: 10px;
+      width: 250px;
+      margin: 15px;
+      text-align: center;
+      padding: 15px;
+    }
+    .card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+    .btn {
+      background: #dc143c;
+      color: white;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .btn:hover {
+      background: #b22222;
+    }
+    /* Стили модального окна */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1;
+      left: 0; top: 0;
+      width: 100%; height: 100%;
+      background-color: rgba(0,0,0,0.6);
+    }
+    .modal-content {
+      background: #fffacd;
+      margin: 10% auto;
+      padding: 20px;
+      border: 2px solid #dc143c;
+      width: 60%;
+      border-radius: 10px;
+      text-align: center;
+    }
+    .close {
+      float: right;
+      font-size: 28px;
+      cursor: pointer;
+      color: #dc143c;
+    }
+    .carousel img {
+      width: 80%;
+      height: 250px;
+      object-fit: cover;
+      margin: 10px auto;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Мои курсы английского</h1>
+  <nav>
+    <!-- Ссылка на страницу оферты -->
+    <a href="oferta.html" style="color:white; text-decoration:underline;">Оферта</a>
+  </nav>
+</header>
+
+<div class="container">
+  <!-- Карточка товара -->
+  <div class="card">
+    <img src="https://picsum.photos/id/1011/400/300" alt="ЕГЭ">
+    <h3>Подготовка к ЕГЭ</h3>
+    <p>8 уроков — 16000 руб.</p>
+    <button class="btn" onclick="openModal('ege')">Купить</button>
+  </div>
+
+  <div class="card">
+    <img src="https://picsum.photos/id/1015/400/300" alt="ОГЭ">
+    <h3>Подготовка к ОГЭ</h3>
+    <p>8 уроков — 14000 руб.</p>
+    <button class="btn" onclick="openModal('oge')">Купить</button>
+  </div>
+
+  <div class="card">
+    <img src="https://picsum.photos/id/1025/400/300" alt="ВПР">
+    <h3>Подготовка к ВПР</h3>
+    <p>8 уроков — 8000 руб.</p>
+    <button class="btn" onclick="openModal('vpr')">Купить</button>
+  </div>
+
+  <div class="card">
+    <img src="https://picsum.photos/id/1035/400/300" alt="Путешествия">
+    <h3>Английский для путешествий</h3>
+    <p>8 уроков — 24000 руб.</p>
+    <button class="btn" onclick="openModal('travel')">Купить</button>
+  </div>
+</div>
+
+<!-- Модальные окна для каждого курса -->
+<div id="ege" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('ege')">&times;</span>
+    <h2>Подготовка к ЕГЭ</h2>
+    <div class="carousel">
+      <!-- Картинки для карусели -->
+      <img src="https://picsum.photos/id/1011/600/400" alt="ЕГЭ 1">
+      <img src="https://picsum.photos/id/1012/600/400" alt="ЕГЭ 2">
+    </div>
+    <p>Полное описание курса ЕГЭ. Цена: 16000 руб.</p>
+    <button class="btn">Купить</button>
+  </div>
+</div>
+
+<div id="oge" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('oge')">&times;</span>
+    <h2>Подготовка к ОГЭ</h2>
+    <div class="carousel">
+      <img src="https://picsum.photos/id/1015/600/400" alt="ОГЭ 1">
+      <img src="https://picsum.photos/id/1016/600/400" alt="ОГЭ 2">
+    </div>
+    <p>Полное описание курса ОГЭ. Цена: 14000 руб.</p>
+    <button class="btn">Купить</button>
+  </div>
+</div>
+
+<div id="vpr" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('vpr')">&times;</span>
+    <h2>Подготовка к ВПР</h2>
+    <div class="carousel">
+      <img src="https://picsum.photos/id/1025/600/400" alt="ВПР 1">
+      <img src="https://picsum.photos/id/1026/600/400" alt="ВПР 2">
+    </div>
+    <p>Полное описание курса ВПР. Цена: 8000 руб.</p>
+    <button class="btn">Купить</button>
+  </div>
+</div>
+
+<div id="travel" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('travel')">&times;</span>
+    <h2>Английский для путешествий</h2>
+    <div class="carousel">
+      <img src="https://picsum.photos/id/1035/600/400" alt="Travel 1">
+      <img src="https://picsum.photos/id/1036/600/400" alt="Travel 2">
+    </div>
+    <p>Полное описание курса для путешествий. Цена: 24000 руб.</p>
+    <button class="btn">Купить</button>
+  </div>
+</div>
+
+<script>
+  // Функции для открытия и закрытия модальных окон
+  function openModal(id) {
+    document.getElementById(id).style.display = 'block';
+  }
+  function closeModal(id) {
+    document.getElementById(id).style.display = 'none';
+  }
+</script>
+
+</body>
+</html>
